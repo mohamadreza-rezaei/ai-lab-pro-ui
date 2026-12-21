@@ -13,6 +13,24 @@ const i18n = {
     statDate: 'Today',
     statSynced: 'Synced',
     noResults: 'No results found!',
+    categoriesAria: 'Service categories',
+    categoriesTitle: 'Categories',
+    closeCategories: 'Close categories',
+    catalogFilters: 'Service filters',
+    allCategories: 'All services',
+    profilesAria: 'Profiles',
+    allProfiles: 'All profiles',
+    dailyServices: 'Daily services',
+    optionalServices: 'Optional services',
+    externalServices: 'External services',
+    clearProfile: 'Clear profile filter',
+    closeProfiles: 'Close profiles',
+    findProfile: 'Find a profile',
+    noProfiles: 'No matching profiles',
+    serviceCount: '{count} results',
+    oneService: '1 result',
+    dailyCard: 'Daily',
+    externalCard: 'External',
     modelsTitle: 'Active Models',
     modelsSubtitle: 'Live inventory from LiteLLM for this environment.',
     loading: 'Loading...',
@@ -42,20 +60,6 @@ const i18n = {
     partialOnlineShort: (a, b) => `${a}/${b} up`,
     allOffline: 'Services unavailable',
     allOfflineShort: 'Offline',
-    catChat: 'Chat & Interfaces',
-    catGateways: 'Gateways & Proxies',
-    catBuilders: 'AI Builders',
-    catAgents: 'Agents & Assistants',
-    catMedia: 'Creative Media',
-    catKnowledge: 'Knowledge & Research',
-    catAutomation: 'Automation',
-    catData: 'Data & Storage',
-    catObservability: 'Observability',
-    catSecurity: 'Security & Identity',
-    catPlatform: 'Platform & Ops',
-    catProductivity: 'Docs & Projects',
-    catGrowth: 'Marketing & Content',
-    catSpecialty: 'Specialty Apps',
     statusOnline: '● Online',
     statusOffline: '○ Offline',
     statusChecking: '...',
@@ -83,7 +87,6 @@ const i18n = {
     featuredTitle: 'Featured',
     featuredPrev: 'Previous featured',
     featuredNext: 'Next featured',
-    profilesAria: 'Compose profiles',
     cancel: 'Cancel',
     save: 'Save',
   },
@@ -101,6 +104,24 @@ const i18n = {
     statDate: 'امروز',
     statSynced: 'همگام',
     noResults: 'نتیجه‌ای یافت نشد!',
+    categoriesAria: 'دسته‌بندی سرویس‌ها',
+    categoriesTitle: 'دسته‌بندی‌ها',
+    closeCategories: 'بستن دسته‌بندی‌ها',
+    catalogFilters: 'فیلترهای سرویس‌ها',
+    allCategories: 'همهٔ سرویس‌ها',
+    profilesAria: 'پروفایل‌ها',
+    allProfiles: 'همهٔ پروفایل‌ها',
+    dailyServices: 'سرویس‌های روزمره',
+    optionalServices: 'سرویس‌های اختیاری',
+    externalServices: 'سرویس‌های خارج از Compose',
+    clearProfile: 'پاک کردن فیلتر پروفایل',
+    closeProfiles: 'بستن پروفایل‌ها',
+    findProfile: 'جست‌وجوی پروفایل',
+    noProfiles: 'پروفایلی پیدا نشد',
+    serviceCount: '{count} نتیجه',
+    oneService: '۱ نتیجه',
+    dailyCard: 'روزمره',
+    externalCard: 'خارج از Compose',
     modelsTitle: 'مدل‌های فعال',
     modelsSubtitle: 'فهرست زنده از LiteLLM برای همین محیط.',
     loading: 'در حال بارگذاری...',
@@ -130,20 +151,6 @@ const i18n = {
     partialOnlineShort: (a, b) => `${a}/${b} فعال`,
     allOffline: 'سرویس‌ها در دسترس نیستند',
     allOfflineShort: 'آفلاین',
-    catChat: 'چت و رابط‌ها',
-    catGateways: 'درگاه‌ها و پروکسی‌ها',
-    catBuilders: 'سازندگان هوش مصنوعی',
-    catAgents: 'عامل‌ها و دستیارها',
-    catMedia: 'رسانه خلاق',
-    catKnowledge: 'دانش و پژوهش',
-    catAutomation: 'اتوماسیون',
-    catData: 'داده و ذخیره‌سازی',
-    catObservability: 'مشاهده‌پذیری',
-    catSecurity: 'امنیت و هویت',
-    catPlatform: 'پلتفرم و عملیات',
-    catProductivity: 'اسناد و پروژه‌ها',
-    catGrowth: 'مارکتینگ و محتوا',
-    catSpecialty: 'اپ‌های تخصصی',
     statusOnline: '● آنلاین',
     statusOffline: '○ آفلاین',
     statusChecking: '...',
@@ -171,602 +178,18 @@ const i18n = {
     featuredTitle: 'ویژه',
     featuredPrev: 'قبلی',
     featuredNext: 'بعدی',
-    profilesAria: 'پروفایل‌های Compose',
     cancel: 'انصراف',
     save: 'ذخیره',
   },
 };
 
-/* Featured service names (order = carousel order). Add more anytime. */
-const FEATURED_SERVICE_NAMES = ['Open WebUI', 'LiteLLM', 'Grafana', 'Mattermost', 'Portainer'];
+/* Stable card IDs in carousel order. */
+const FEATURED_SERVICE_IDS = ['open-webui', 'litellm', 'grafana', 'mattermost', 'portainer'];
 
-/* Compose profiles from /var/www/ai-lab-pro/docker-compose.yml and services/*.yml.
-   No `profiles:` key means the default profile (make up). Tab order matches that header. */
-const PROFILE_ORDER = ['all', 'default', 'full', 'monitoring', 'extra', 'seo'];
-const DEFAULT_PROFILE = 'default';
-
-const serviceProfile = {
-  'Open WebUI': 'default',
-  LiteLLM: 'default',
-  OpenClaw: 'default',
-  OpenMausBot: 'default',
-  n8n: 'default',
-  pgAdmin: 'default',
-  Ollama: 'extra',
-  LibreChat: 'full',
-  OmniRoute: 'full',
-  '9Router': 'full',
-  Flowise: 'full',
-  Langflow: 'full',
-  Dify: 'full',
-  'Hermes Agent': 'full',
-  Moyai: 'full',
-  OpenBot: 'full',
-  Multica: 'full',
-  MemWal: 'full',
-  'Open Generative AI': 'full',
-  'Open Design': 'full',
-  Voicebox: 'full',
-  OpenMontage: 'full',
-  'Open Notebook': 'full',
-  'Home Assistant': 'full',
-  Qdrant: 'full',
-  'MinIO Console': 'full',
-  'MinIO API': 'full',
-  Langfuse: 'full',
-  OpenPanel: 'full',
-  Authentik: 'full',
-  Infisical: 'full',
-  Portainer: 'full',
-  GitLab: 'full',
-  AFFiNE: 'full',
-  Plane: 'full',
-  Instatic: 'full',
-  OpenTerminal: 'full',
-  Prometheus: 'monitoring',
-  Grafana: 'monitoring',
-  Mattermost: 'monitoring',
-  cAdvisor: 'monitoring',
-  OpenSEO: 'seo',
-};
-
-let activeProfile = DEFAULT_PROFILE;
-
-function servicesForProfile(profile) {
-  if (profile === 'all') return services;
-  return services.filter((svc) => serviceProfile[svc.name] === profile);
-}
 const FEATURED_VISIBLE = 3;
 const FEATURED_ROTATE_MS = 5000;
 
-/* ============================================
-Service Data
-Categories (display order):
-  chat → gateways → builders → agents → media → knowledge →
-  automation → data → observability → security → platform →
-  productivity → growth → specialty
-============================================ */
-const services = [
-  /* —— Chat & Interfaces —— */
-  {
-    name: 'Open WebUI',
-    icon: '🏠',
-    category: 'chat',
-    desc: {en: 'Chat interface for AI models', fa: 'رابط چت برای مدل‌های هوش مصنوعی'},
-    localPort: 3000,
-    subdomain: 'chat',
-    urlPath: '/',
-    healthPath: '/',
-  },
-  {
-    name: 'LibreChat',
-    icon: '💬',
-    category: 'chat',
-    desc: {
-      en: 'Open-source AI chat app with multi-model support',
-      fa: 'اپلیکیشن چت هوش مصنوعی متن‌باز با پشتیبانی از چند مدل',
-    },
-    localPort: 3080,
-    subdomain: 'librechat',
-    urlPath: '/',
-    healthPath: '/',
-  },
-
-  /* —— Gateways & Proxies —— */
-  {
-    name: 'Ollama',
-    icon: '🦙',
-    category: 'gateways',
-    desc: {
-      en: 'Local LLM runtime (extra profile)',
-      fa: 'رانتایم LLM محلی (پروفایل extra)',
-    },
-    localPort: 11434,
-    subdomain: 'ollama',
-    urlPath: '/',
-    healthPath: '/',
-  },
-  {
-    name: 'LiteLLM',
-    icon: '🤖',
-    category: 'gateways',
-    desc: {en: 'LLM proxy with debug tools', fa: 'پروکسی LLM با ابزارهای دیباگ'},
-    localPort: 4000,
-    subdomain: 'litellm',
-    urlPath: '/ui',
-    healthPath: '/health/liveliness',
-  },
-  {
-    name: 'OmniRoute',
-    icon: '🛣️',
-    category: 'gateways',
-    desc: {en: 'Unified AI proxy and dashboard', fa: 'پروکسی و داشبورد یکپارچه هوش مصنوعی'},
-    localPort: 20130,
-    subdomain: 'omniroute',
-    urlPath: '/',
-    healthPath: '/',
-  },
-  {
-    name: '9Router',
-    icon: '🧭',
-    category: 'gateways',
-    desc: {
-      en: 'Quota/cost router for coding agents (Claude Code, Cursor, Codex, Cline)',
-      fa: 'مسیریاب quota/cost برای ابزارهای coding agent',
-    },
-    localPort: 20128,
-    subdomain: '9router',
-    urlPath: '/',
-    healthPath: '/',
-  },
-
-  /* —— AI Builders —— */
-  {
-    name: 'Flowise',
-    icon: '🎨',
-    category: 'builders',
-    desc: {en: 'Build AI workflows with drag & drop', fa: 'ساخت workflow هوش مصنوعی با drag & drop'},
-    localPort: 3001,
-    subdomain: 'flowise',
-    urlPath: '/',
-    healthPath: '/',
-  },
-  {
-    name: 'Langflow',
-    icon: '🔗',
-    category: 'builders',
-    desc: {en: 'Build agents and flows with LangChain', fa: 'ساخت Agent و فلو با LangChain'},
-    localPort: 7860,
-    subdomain: 'langflow',
-    urlPath: '/',
-    healthPath: '/',
-  },
-  {
-    name: 'Dify',
-    icon: '🧱',
-    category: 'builders',
-    desc: {en: 'Build AI applications and agents', fa: 'ساخت اپلیکیشن‌ها و عامل‌های هوش مصنوعی'},
-    localPort: 8080,
-    subdomain: 'dify',
-    urlPath: '/',
-    healthPath: '/',
-  },
-
-  /* —— Agents & Assistants —— */
-  {
-    name: 'Hermes Agent',
-    icon: '☤',
-    category: 'agents',
-    desc: {
-      en: 'Agent dashboard, memory, and messaging gateway',
-      fa: 'داشبورد عامل، حافظه و درگاه پیام‌رسانی',
-    },
-    localPort: 9119,
-    subdomain: 'hermes',
-    urlPath: '/',
-    healthPath: '/',
-  },
-  {
-    name: 'OpenClaw',
-    icon: '🦞',
-    category: 'agents',
-    desc: {en: 'Assistant gateway and control UI', fa: 'درگاه دستیار و رابط کنترل'},
-    localPort: 18789,
-    subdomain: 'openclaw',
-    urlPath: '/',
-    healthPath: '/',
-  },
-  {
-    name: 'OpenMausBot',
-    icon: '🐭',
-    category: 'agents',
-    desc: {
-      en: 'OpenMausBot harness — connect desktop clients to the LAN server',
-      fa: 'هارنس OpenMausBot — اتصال کلاینت دسکتاپ به سرور LAN',
-    },
-    localPort: 8799,
-    subdomain: 'openmausbot',
-    urlPath: '/',
-    healthPath: '/',
-  },
-  {
-    name: 'Moyai',
-    icon: '🗿',
-    category: 'agents',
-    desc: {
-      en: 'PydanticAI agent workspace with durable sessions',
-      fa: 'فضای کار عامل PydanticAI با نشست‌های پایدار',
-    },
-    localPort: 8787,
-    subdomain: 'moyai',
-    urlPath: '/',
-    healthPath: '/health',
-  },
-  {
-    name: 'OpenBot',
-    icon: '🤖',
-    category: 'agents',
-    desc: {
-      en: 'AI coworker platform with browser automation',
-      fa: 'پلتفرم هم‌کار هوش مصنوعی با اتوماسیون مرورگر',
-    },
-    localPort: 3012,
-    subdomain: 'openbot',
-    urlPath: '/',
-    healthPath: '/',
-  },
-  {
-    name: 'Multica',
-    icon: '🧩',
-    category: 'agents',
-    desc: {en: 'AI agent workspace and task board', fa: 'فضای کار عامل هوش مصنوعی و تابلو کار'},
-    localPort: 3004,
-    subdomain: 'multica',
-    urlPath: '/',
-    healthPath: '/',
-  },
-  {
-    name: 'MemWal',
-    icon: '🧠',
-    category: 'agents',
-    desc: {
-      en: 'Portable agent memory with cross-session recall',
-      fa: 'حافظه قابل‌حمل عامل با بازیابی بین نشست‌ها',
-    },
-    localPort: 3020,
-    subdomain: 'memwal',
-    urlPath: '/',
-    healthPath: '/',
-  },
-
-  /* —— Creative Media —— */
-  {
-    name: 'Open Generative AI',
-    icon: '🎬',
-    category: 'media',
-    desc: {
-      en: 'Creative image and video generation studio',
-      fa: 'استودیو تولید تصویر و ویدیو خلاقانه',
-    },
-    localPort: 3011,
-    subdomain: 'open-generative-ai',
-    urlPath: '/',
-    healthPath: '/',
-  },
-  {
-    name: 'Open Design',
-    icon: '🎨',
-    category: 'media',
-    desc: {
-      en: 'Collaborative AI design agent workspace',
-      fa: 'فضای کار طراحی مشارکتی با عامل هوش مصنوعی',
-    },
-    localPort: 7456,
-    subdomain: 'open-design',
-    urlPath: '/',
-    healthPath: '/api/health',
-  },
-  {
-    name: 'Voicebox',
-    icon: '🔊',
-    category: 'media',
-    desc: {en: 'Local text-to-speech studio', fa: 'استودیوی تبدیل متن به گفتار محلی'},
-    localPort: 17600,
-    subdomain: 'voicebox',
-    urlPath: '/',
-    healthPath: '/health',
-  },
-  {
-    name: 'OpenMontage',
-    icon: '🎞️',
-    category: 'media',
-    desc: {
-      en: 'AI video montage and backlot studio',
-      fa: 'استودیوی مونتاژ ویدیو و بک‌لات با هوش مصنوعی',
-    },
-    localPort: 4750,
-    subdomain: 'openmontage',
-    urlPath: '/',
-    healthPath: '/api/health',
-  },
-
-  /* —— Knowledge & Research —— */
-  {
-    name: 'Open Notebook',
-    icon: '📓',
-    category: 'knowledge',
-    desc: {
-      en: 'Private research notebook and knowledge workspace',
-      fa: 'دفترچه تحقیقاتی خصوصی و فضای دانش',
-    },
-    localPort: 8502,
-    subdomain: 'open-notebook',
-    urlPath: '/',
-    healthPath: '/',
-  },
-
-  /* —— Automation —— */
-  {
-    name: 'n8n',
-    icon: '🔄',
-    category: 'automation',
-    desc: {en: 'Workflow automation platform', fa: 'پلتفرم اتوماسیون workflow'},
-    localPort: 5678,
-    subdomain: 'n8n',
-    urlPath: '/',
-    healthPath: '/healthz',
-  },
-  {
-    name: 'Home Assistant',
-    icon: '🏡',
-    category: 'automation',
-    desc: {en: 'Open home automation platform', fa: 'پلتفرم متن‌باز اتوماسیون خانه'},
-    localPort: 8123,
-    subdomain: 'home-assistant',
-    urlPath: '/',
-    healthPath: '/manifest.json',
-  },
-
-  /* —— Data & Storage —— */
-  {
-    name: 'Qdrant',
-    icon: '📦',
-    category: 'data',
-    desc: {en: 'Vector database for RAG', fa: 'پایگاه داده برداری برای RAG'},
-    localPort: 6333,
-    subdomain: 'qdrant',
-    urlPath: '/dashboard',
-    healthPath: '/readyz',
-  },
-  {
-    name: 'MinIO Console',
-    icon: '🪣',
-    category: 'data',
-    desc: {en: 'S3 storage management panel', fa: 'پنل مدیریت ذخیره‌سازی S3'},
-    localPort: 9001,
-    subdomain: 'minio-console',
-    urlPath: '/',
-    healthPath: '/minio/health/live',
-  },
-  {
-    name: 'MinIO API',
-    icon: '🗄️',
-    category: 'data',
-    desc: {en: 'S3-compatible object storage API', fa: 'API ذخیره‌سازی آبجکت سازگار با S3'},
-    localPort: 9000,
-    subdomain: 'minio',
-    urlPath: '/',
-    healthPath: '/minio/health/live',
-  },
-
-  /* —— Observability —— */
-  {
-    name: 'Langfuse',
-    icon: '🧪',
-    category: 'observability',
-    desc: {
-      en: 'LLM tracing, evals, and observability',
-      fa: 'ردیابی، ارزیابی و مشاهده‌پذیری برای LLM',
-    },
-    localPort: 3010,
-    subdomain: 'langfuse',
-    urlPath: '/',
-    healthPath: '/',
-  },
-  {
-    name: 'Prometheus',
-    icon: '📊',
-    category: 'observability',
-    desc: {en: 'Metrics collection and alerting', fa: 'جمع‌آوری متریک‌ها و هشدار'},
-    localPort: 9090,
-    subdomain: 'prometheus',
-    urlPath: '/',
-    // Prometheus is served under web.external-url / --web.route-prefix=/prometheus
-    healthPath: '/prometheus/-/healthy',
-  },
-  {
-    name: 'Grafana',
-    icon: '📈',
-    category: 'observability',
-    desc: {en: 'Dashboards and visualization', fa: 'داشبورد و visualization'},
-    localPort: 3002,
-    subdomain: 'grafana',
-    urlPath: '/',
-    healthPath: '/api/health',
-  },
-  {
-    name: 'Mattermost',
-    icon: '🔔',
-    category: 'observability',
-    desc: {
-      en: 'Team chat and Grafana alert notifications',
-      fa: 'چت تیمی و اعلان‌های هشدار Grafana',
-    },
-    localPort: 8065,
-    subdomain: 'mattermost',
-    urlPath: '/',
-    healthPath: '/api/v4/system/ping',
-  },
-  {
-    name: 'OpenPanel',
-    icon: '📉',
-    category: 'observability',
-    desc: {en: 'Open-source product analytics dashboard', fa: 'داشبورد متن‌باز تحلیل محصول'},
-    localPort: 8090,
-    subdomain: 'openpanel',
-    urlPath: '/',
-    healthPath: '/api/healthcheck',
-  },
-
-  /* —— Security & Identity —— */
-  {
-    name: 'Authentik',
-    icon: '🔐',
-    category: 'security',
-    desc: {en: 'Identity provider and SSO portal', fa: 'ارائه‌دهنده هویت و پورتال SSO'},
-    localPort: 9005,
-    subdomain: 'authentik',
-    urlPath: '/',
-    healthPath: '/-/health/live/',
-  },
-  {
-    name: 'Infisical',
-    icon: '🗝️',
-    category: 'security',
-    desc: {en: 'Secrets and access management', fa: 'مدیریت رازها و دسترسی'},
-    localPort: 8085,
-    subdomain: 'infisical',
-    urlPath: '/',
-    healthPath: '/api/status',
-  },
-
-  /* —— Platform & Ops —— */
-  {
-    name: 'Portainer',
-    icon: '🐳',
-    category: 'platform',
-    desc: {en: 'Docker container management UI', fa: 'رابط مدیریت کانتینرهای داکر'},
-    localPort: 9003,
-    subdomain: 'portainer',
-    urlPath: '/',
-    healthPath: '/api/system/status',
-  },
-  {
-    name: 'cAdvisor',
-    icon: '📟',
-    category: 'platform',
-    desc: {
-      en: 'Container resource metrics UI',
-      fa: 'رابط متریک‌های منابع کانتینر',
-    },
-    localPort: 8088,
-    subdomain: 'cadvisor',
-    urlPath: '/',
-    healthPath: '/healthz',
-  },
-  {
-    name: 'GitLab',
-    icon: '🦊',
-    category: 'platform',
-    desc: {en: 'Self-hosted Git and CI/CD', fa: 'گیت و CI/CD خودمیزبان'},
-    localPort: 8929,
-    subdomain: 'gitlab',
-    urlPath: '/',
-    healthPath: '/-/health',
-  },
-  {
-    name: 'pgAdmin',
-    icon: '🐘',
-    category: 'platform',
-    desc: {en: 'PostgreSQL administration UI', fa: 'رابط مدیریت PostgreSQL'},
-    localPort: 5050,
-    subdomain: 'pgadmin',
-    urlPath: '/',
-    healthPath: '/misc/ping',
-  },
-
-  /* —— Docs & Projects —— */
-  {
-    name: 'AFFiNE',
-    icon: '📝',
-    category: 'productivity',
-    desc: {
-      en: 'Docs, whiteboard, and knowledge canvas',
-      fa: 'اسناد، وایت‌برد و بوم دانش',
-    },
-    localPort: 3015,
-    subdomain: 'affine',
-    urlPath: '/',
-    healthPath: '/',
-  },
-  {
-    name: 'Plane',
-    icon: '📋',
-    category: 'productivity',
-    desc: {
-      en: 'Project management for sprints and issues',
-      fa: 'مدیریت پروژه برای اسپرینت و تسک',
-    },
-    localPort: 8095,
-    subdomain: 'plane',
-    urlPath: '/',
-    healthPath: '/',
-  },
-
-  /* —— Marketing & Content —— */
-  {
-    name: 'OpenSEO',
-    icon: '📣',
-    category: 'growth',
-    desc: {
-      en: 'Open-source SEO workspace and agent tools',
-      fa: 'فضای کار سئو متن‌باز و ابزارهای عامل',
-    },
-    localPort: 3003,
-    subdomain: 'openseo',
-    urlPath: '/',
-    healthPath: '/api/health',
-  },
-  {
-    name: 'Instatic',
-    icon: '📝',
-    category: 'growth',
-    desc: {en: 'Self-hosted visual CMS', fa: 'سیستم مدیریت محتوای بصری خودمیزبان'},
-    localPort: 8093,
-    subdomain: 'instatic',
-    urlPath: '/',
-    healthPath: '/health',
-  },
-
-  /* —— Specialty Apps —— */
-  {
-    name: 'OpenTerminal',
-    icon: '💹',
-    category: 'specialty',
-    desc: {en: 'Open market data terminal', fa: 'ترمینال متن‌باز داده‌های بازار'},
-    localPort: 8092,
-    subdomain: 'openterminal',
-    urlPath: '/',
-    healthPath: '/',
-  },
-];
-
-const categoryConfig = {
-  chat: {icon: '💬', key: 'catChat'},
-  gateways: {icon: '🛂', key: 'catGateways'},
-  builders: {icon: '🛠️', key: 'catBuilders'},
-  agents: {icon: '🤝', key: 'catAgents'},
-  media: {icon: '🎬', key: 'catMedia'},
-  knowledge: {icon: '📚', key: 'catKnowledge'},
-  automation: {icon: '⚡', key: 'catAutomation'},
-  data: {icon: '💾', key: 'catData'},
-  observability: {icon: '📡', key: 'catObservability'},
-  security: {icon: '🔐', key: 'catSecurity'},
-  platform: {icon: '🖥️', key: 'catPlatform'},
-  productivity: {icon: '📐', key: 'catProductivity'},
-  growth: {icon: '📣', key: 'catGrowth'},
-  specialty: {icon: '🧩', key: 'catSpecialty'},
-};
+const {services, categories: categoryConfig} = window.AI_LAB_CATALOG;
 
 /* ============================================
 State
@@ -890,10 +313,13 @@ function getServiceHealth(svc) {
   if (state.env === 'local') {
     // Prefer same-origin /dash/probe/<port>/… (nginx → host port). Opaque no-cors
     // responses are NOT trustworthy — browsers can resolve them even when refused.
-    if (typeof window !== 'undefined' && window.location.pathname.includes('/dash')) {
+    const pageHost = window.location.hostname;
+    const sameHost = state.localHost === pageHost ||
+      (state.localHost === 'localhost' && ['127.0.0.1', '[::1]'].includes(pageHost));
+    if (svc.sameOriginProbe && sameHost && window.location.pathname.startsWith('/dash/')) {
       return `${window.location.origin}/dash/probe/${svc.localPort}${normalized}`;
     }
-    return `http://${state.localHost}:${svc.localPort}${normalized}`;
+    return `http://${state.localHost}:${svc.directHealthPort || svc.localPort}${normalized}`;
   }
   return `https://${svc.subdomain}.${state.baseDomain}${normalized}`;
 }
@@ -907,7 +333,7 @@ function getServiceDisplay(svc) {
 
 // LiteLLM's API base (used for fetching models)
 function getApiBaseUrl() {
-  const litellm = services.find((s) => s.name === 'LiteLLM');
+  const litellm = services.find((service) => service.id === 'litellm');
   if (!litellm) return window.location.origin;
   if (state.env === 'local') {
     return `http://${state.localHost}:${litellm.localPort}`;
@@ -1159,129 +585,231 @@ function setupSettingsListeners() {
 }
 
 /* ============================================
-Category Tabs
+Service Filters
 ============================================ */
-function renderProfileTabs() {
-  const tabs = document.getElementById('profile-tabs');
-  if (!tabs) return;
-  tabs.setAttribute('aria-label', t().profilesAria);
-  tabs.innerHTML = PROFILE_ORDER.map((id) => {
-    const selected = id === activeProfile;
-    const count = servicesForProfile(id).length;
+const catalogFilters = {category: '', profile: 'all'};
+
+function servicesInEnvironment() {
+  return services.filter((service) => state.env === 'local' || !service.localOnly);
+}
+
+function profileLabel(profile) {
+  return {
+    all: t().allProfiles,
+    daily: t().dailyServices,
+    optional: t().optionalServices,
+    external: t().externalServices,
+  }[profile] || profile.slice('profile:'.length);
+}
+
+function profileMatches(card, profile) {
+  switch (profile) {
+    case 'all': return true;
+    case 'daily': return card.dataset.startup === 'daily';
+    case 'optional': return card.dataset.startup === 'optional';
+    case 'external': return card.dataset.startup === 'external';
+    default: return `profile:${card.dataset.profile}` === profile;
+  }
+}
+
+function renderCategoryTabs(visibleServices) {
+  const categories = ['', ...Object.keys(categoryConfig).filter((key) =>
+    visibleServices.some((service) => service.category === key),
+  )];
+  if (!categories.includes(catalogFilters.category)) catalogFilters.category = '';
+  const buttons = categories.map((key) => {
+    const category = categoryConfig[key];
     return `
-      <button type="button" class="category-tab${selected ? ' active' : ''}" role="tab"
-        id="profile-tab-${id}" data-profile="${id}" aria-selected="${selected ? 'true' : 'false'}"
-        aria-controls="main-content" tabindex="${selected ? '0' : '-1'}">
-        <span class="category-tab-label">${id}</span>
-        <span class="category-tab-count">${count}</span>
+      <button type="button" class="category-tab" data-tab="${key}" aria-controls="main-content">
+        ${category ? `<span class="category-tab-icon" aria-hidden="true">${category.icon}</span>` : ''}
+        <span class="category-tab-label">${category ? category[state.lang] : t().allCategories}</span>
+        <span class="category-tab-count"></span>
       </button>`;
   }).join('');
+  document.getElementById('category-tabs').innerHTML = buttons;
+  document.getElementById('category-options').innerHTML = buttons;
 }
 
-function selectProfile(id) {
-  if (!PROFILE_ORDER.includes(id) || id === activeProfile) return;
-  activeProfile = id;
-  renderServices();
-  document.getElementById(`profile-tab-${id}`)?.focus();
-}
+function applyCatalogFilters() {
+  const input = document.getElementById('search');
+  const query = normalizeCatalogSearch(input.value);
+  const counts = new Map();
+  let totalMatches = 0;
+  let visibleCount = 0;
 
-function setupProfileTabs() {
-  const tabs = document.getElementById('profile-tabs');
-  if (!tabs || tabs.dataset.bound) return;
-  tabs.dataset.bound = '1';
-
-  tabs.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-profile]');
-    if (!btn) return;
-    selectProfile(btn.dataset.profile);
+  document.querySelectorAll('#main-content .category').forEach((section) => {
+    let count = 0;
+    section.querySelectorAll('.service-card').forEach((card) => {
+      const match = profileMatches(card, catalogFilters.profile) && (
+        !query || normalizeCatalogSearch(card.dataset.search).includes(query)
+      );
+      const visible = match && (!catalogFilters.category || card.dataset.category === catalogFilters.category);
+      card.hidden = !visible;
+      if (match) count++;
+      if (visible) visibleCount++;
+    });
+    const categoryVisible = !catalogFilters.category || section.dataset.category === catalogFilters.category;
+    section.hidden = !categoryVisible || count === 0;
+    section.querySelector('.category-count').textContent = count.toLocaleString(state.lang);
+    counts.set(section.dataset.category, count);
+    totalMatches += count;
   });
 
-  tabs.addEventListener('keydown', (e) => {
-    const current = PROFILE_ORDER.indexOf(activeProfile);
-    if (current < 0) return;
-    const rtl = document.documentElement.dir === 'rtl';
-    const forwardKey = rtl ? 'ArrowLeft' : 'ArrowRight';
-    const backKey = rtl ? 'ArrowRight' : 'ArrowLeft';
-    let next = current;
-    if (e.key === forwardKey) next = (current + 1) % PROFILE_ORDER.length;
-    else if (e.key === backKey) next = (current - 1 + PROFILE_ORDER.length) % PROFILE_ORDER.length;
-    else if (e.key === 'Home') next = 0;
-    else if (e.key === 'End') next = PROFILE_ORDER.length - 1;
-    else return;
-    e.preventDefault();
-    selectProfile(PROFILE_ORDER[next]);
+  document.querySelectorAll('[data-tab]').forEach((tab) => {
+    const selected = tab.dataset.tab === catalogFilters.category;
+    tab.classList.toggle('active', selected);
+    tab.setAttribute('aria-pressed', String(selected));
+    const count = tab.dataset.tab ? counts.get(tab.dataset.tab) || 0 : totalMatches;
+    tab.querySelector('.category-tab-count').textContent = count.toLocaleString(state.lang);
   });
+
+  const profileActive = catalogFilters.profile !== 'all';
+  const activeProfile = document.getElementById('profile-clear');
+  activeProfile.hidden = !profileActive;
+  activeProfile.querySelector('bdi').textContent = profileActive ? profileLabel(catalogFilters.profile) : '';
+  document.querySelectorAll('[data-open-catalog]').forEach((button) => {
+    const isProfile = button.dataset.openCatalog === 'profile';
+    const active = isProfile ? profileActive : Boolean(catalogFilters.category);
+    const label = isProfile ? t().profilesAria : t().categoriesTitle;
+    const selection = isProfile ? profileLabel(catalogFilters.profile) : categoryConfig[catalogFilters.category]?.[state.lang];
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-label', active ? `${label} · ${selection}` : label);
+  });
+  document.getElementById('service-count').textContent = visibleCount === 1
+    ? t().oneService
+    : t().serviceCount.replace('{count}', visibleCount.toLocaleString(state.lang));
+  document.getElementById('no-results').classList.toggle('show', visibleCount === 0);
+  const featured = document.getElementById('featured-section');
+  const hideFeatured = Boolean(query || profileActive || catalogFilters.category);
+  featured.hidden = hideFeatured || !document.querySelector('.featured-slide');
+  document.getElementById('search-clear').hidden = input.value.length === 0;
+  input.closest('.search-container').classList.toggle('has-query', input.value.length > 0);
 }
 
-function renderCategoryTabs() {
+function normalizeCatalogSearch(text) {
+  return text.toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').trim();
+}
+
+function availableProfiles() {
+  return [...new Set(servicesInEnvironment().flatMap((service) =>
+    service.profile ? [`profile:${service.profile}`] : [],
+  ))].sort();
+}
+
+function setupCatalogFilters() {
   const tabs = document.getElementById('category-tabs');
-  if (!tabs) return;
-  const tr = t();
-  const parts = [];
-  const visible = servicesForProfile(activeProfile);
+  const controls = document.getElementById('catalog-controls');
+  const floating = document.getElementById('catalog-floating');
+  const profileDialog = document.getElementById('profile-dialog');
+  const categoryDialog = document.getElementById('category-dialog');
+  const input = document.getElementById('profile-search');
+  const list = document.getElementById('profile-options');
+  let dialogTrigger;
 
-  Object.keys(categoryConfig).forEach((catKey) => {
-    const count = visible.filter((s) => s.category === catKey).length;
-    if (count === 0) return;
-    const cat = categoryConfig[catKey];
-    parts.push(`
-      <button type="button" class="category-tab" data-tab="${catKey}" aria-controls="category-${catKey}">
-        <span class="category-tab-icon">${cat.icon}</span>
-        <span class="category-tab-label">${tr[cat.key]}</span>
-        <span class="category-tab-count">${count}</span>
-      </button>`);
-  });
-
-  tabs.innerHTML = parts.join('');
-}
-
-function setupCategoryTabs() {
-  const tabs = document.getElementById('category-tabs');
-  if (!tabs || tabs.dataset.bound) return;
-  tabs.dataset.bound = '1';
-
-  tabs.addEventListener('click', (e) => {
-    const btn = e.target.closest('.category-tab');
-    if (!btn) return;
-    const catKey = btn.dataset.tab;
-    const section = document.getElementById(`category-${catKey}`);
-    if (!section || section.classList.contains('hidden')) return;
-
-    document.querySelectorAll('.category-tab').forEach((el) => el.classList.remove('active'));
-    btn.classList.add('active');
-
-    const offset = 72;
-    const top = section.getBoundingClientRect().top + window.scrollY - offset;
-    window.scrollTo({top, behavior: 'smooth'});
-  });
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((en) => en.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (!visible) return;
-      const catKey = visible.target.dataset.category;
-      document.querySelectorAll('.category-tab').forEach((el) => {
-        el.classList.toggle('active', el.dataset.tab === catKey);
-      });
-    },
-    {rootMargin: '-20% 0px -55% 0px', threshold: [0.15, 0.4, 0.7]},
-  );
-
-  const observeCategories = () => {
-    document.querySelectorAll('.category').forEach((section) => observer.observe(section));
+  const mobile = window.matchMedia('(width < 770px)');
+  const syncFloating = () => {
+    const hidden = !mobile.matches || controls.getBoundingClientRect().bottom > 0;
+    if (floating.hidden !== hidden) floating.hidden = hidden;
   };
-  setupCategoryTabs._observe = observeCategories;
+  window.addEventListener('scroll', syncFloating, {passive: true});
+  window.addEventListener('resize', syncFloating);
+  syncFloating();
+
+  const renderProfiles = () => {
+    const query = normalizeCatalogSearch(input.value);
+    const cards = [...document.querySelectorAll('#main-content [data-service-id]')];
+    const quick = ['all', 'daily', 'optional', 'external'];
+    const profiles = [...quick, ...availableProfiles()].filter((profile) =>
+      normalizeCatalogSearch(profileLabel(profile)).includes(query),
+    );
+    list.innerHTML = profiles.map((profile) => {
+      const selected = catalogFilters.profile === profile;
+      const count = cards.filter((card) => profileMatches(card, profile)).length;
+      return `<button type="button" data-profile="${profile}" aria-pressed="${selected}">
+        <bdi>${profileLabel(profile)}</bdi>
+        <span class="catalog-option-meta">
+          <span class="category-tab-count">${count.toLocaleString(state.lang)}</span>
+          <span class="catalog-option-check" aria-hidden="true">${selected ? '✓' : ''}</span>
+        </span>
+      </button>`;
+    }).join('');
+    document.getElementById('profile-empty').hidden = profiles.length > 0;
+    list.scrollTop = 0;
+  };
+
+  const updateSelection = (filter, value) => {
+    const belowFilters = controls.getBoundingClientRect().bottom <= tabs.offsetHeight;
+    catalogFilters[filter] = value;
+    applyCatalogFilters();
+    if (belowFilters) {
+      const top = controls.getBoundingClientRect().top + window.scrollY - tabs.offsetHeight - 8;
+      window.scrollTo({top, behavior: 'instant'});
+    }
+    syncFloating();
+  };
+
+  document.querySelectorAll('[data-open-catalog]').forEach((button) => {
+    button.addEventListener('click', () => {
+      dialogTrigger = button;
+      if (button.dataset.openCatalog === 'profile') {
+        input.value = '';
+        renderProfiles();
+        profileDialog.showModal();
+      } else {
+        const options = document.getElementById('category-options');
+        categoryDialog.showModal();
+        options.querySelector('[aria-pressed="true"]')?.scrollIntoView({block: 'nearest', behavior: 'instant'});
+      }
+    });
+  });
+  [profileDialog, categoryDialog].forEach((dialog) => {
+    dialog.querySelector('[data-close-catalog]').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      event.stopPropagation();
+      dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      syncFloating();
+      const fallback = dialog === profileDialog
+        ? document.getElementById('profile-open')
+        : controls.querySelector('[data-open-catalog="category"]');
+      const target = [dialogTrigger, fallback, tabs.querySelector('[aria-pressed="true"]')]
+        .find((element) => element?.getClientRects().length);
+      target?.focus({preventScroll: true});
+    });
+  });
+
+  tabs.addEventListener('click', (event) => {
+    const tab = event.target.closest('[data-tab]');
+    if (tab) updateSelection('category', tab.dataset.tab);
+  });
+  categoryDialog.addEventListener('click', (event) => {
+    const option = event.target.closest('[data-tab]');
+    if (!option) return;
+    updateSelection('category', option.dataset.tab);
+    categoryDialog.close();
+  });
+  input.addEventListener('input', renderProfiles);
+  list.addEventListener('click', (event) => {
+    const option = event.target.closest('[data-profile]');
+    if (!option) return;
+    updateSelection('profile', option.dataset.profile);
+    profileDialog.close();
+  });
+  document.getElementById('profile-clear').addEventListener('click', () => {
+    updateSelection('profile', 'all');
+    document.getElementById('profile-open').focus({preventScroll: true});
+  });
 }
 
 /* ============================================
 Render Services
 ============================================ */
 function getFeaturedServices() {
-  return FEATURED_SERVICE_NAMES.map((name) => services.find((s) => s.name === name))
-    .filter(Boolean)
-    .filter((svc) => activeProfile === 'all' || serviceProfile[svc.name] === activeProfile);
+  const available = servicesInEnvironment();
+  return FEATURED_SERVICE_IDS.map((id) => available.find((service) => service.id === id)).filter(Boolean);
 }
 
 function getFeaturedVisibleCount(total) {
@@ -1413,7 +941,7 @@ function renderFeatured() {
           <p class="service-desc">${svc.desc[state.lang]}</p>
           <div class="service-url" dir="ltr">${displayUrl}</div>
           <div class="card-footer">
-            <span class="port-badge" dir="ltr">:${svc.localPort}</span>
+            <span class="port-badge" dir="ltr">${svc.kind === 'api' ? 'API ' : ''}:${svc.localPort}</span>
             <span class="arrow">${state.lang === 'fa' ? '←' : '→'}</span>
           </div>
         </a>`;
@@ -1637,14 +1165,15 @@ function renderServices() {
   let html = '';
   let cardIndex = 0;
 
-  renderProfileTabs();
   renderFeatured();
-  renderCategoryTabs();
+  const available = servicesInEnvironment();
+  if (catalogFilters.profile.startsWith('profile:') && !availableProfiles().includes(catalogFilters.profile)) {
+    catalogFilters.profile = 'all';
+  }
+  renderCategoryTabs(available);
 
   Object.keys(categoryConfig).forEach((catKey) => {
-    const catServices = services.filter(
-      (s) => s.category === catKey && (activeProfile === 'all' || serviceProfile[s.name] === activeProfile),
-    );
+    const catServices = available.filter((service) => service.category === catKey);
     if (catServices.length === 0) return;
     const cat = categoryConfig[catKey];
 
@@ -1652,7 +1181,7 @@ function renderServices() {
             <section class="category" id="category-${catKey}" data-category="${catKey}">
               <div class="category-header">
                 <span class="category-icon">${cat.icon}</span>
-                <h2 class="category-title">${tr[cat.key]}</h2>
+                <h2 class="category-title">${cat[state.lang]}</h2>
                 <span class="category-count">${catServices.length}</span>
               </div>
               <div class="services-grid">`;
@@ -1661,16 +1190,16 @@ function renderServices() {
       const fullUrl = getServiceUrl(svc);
       const healthUrl = getServiceHealth(svc);
       const displayUrl = getServiceDisplay(svc);
-      const delay = cardIndex * 40;
+      const delay = Math.min(cardIndex * 30, 240);
       html += `
               <a href="${fullUrl}" target="_blank" rel="noopener noreferrer"
                  class="service-card"
-                 data-name="${svc.name.toLowerCase()}"
-                 data-desc="${(svc.desc.en + ' ' + svc.desc.fa).toLowerCase()}"
-                 data-tech="${svc.localPort}"
-                 data-subdomain="${(svc.subdomain || '').toLowerCase()}"
+                 data-service-id="${svc.id}"
+                 data-startup="${svc.service === null ? 'external' : svc.profile ? 'optional' : 'daily'}"
+                 data-profile="${svc.profile || ''}"
                  data-category="${catKey}"
-                 data-service-name="${svc.name}"
+                 data-search="${[svc.name, svc.desc.en, svc.desc.fa, svc.localPort, svc.subdomain,
+                    svc.profile, cat.en, cat.fa].join(' ')}"
                  style="animation-delay: ${delay}ms">
                 <div class="card-top">
                   <span class="service-icon">${svc.icon}</span>
@@ -1680,7 +1209,8 @@ function renderServices() {
                 <p class="service-desc">${svc.desc[state.lang]}</p>
                 <div class="service-url" dir="ltr">${displayUrl}</div>
                 <div class="card-footer">
-                  <span class="port-badge" dir="ltr">:${svc.localPort}</span>
+                  <span class="port-badge" dir="ltr">${svc.kind === 'api' ? 'API ' : ''}:${svc.localPort}</span>
+                  <bdi class="catalog-card-profile">${svc.profile || (svc.service === null ? tr.externalCard : tr.dailyCard)}</bdi>
                   <span class="arrow">${state.lang === 'fa' ? '←' : '→'}</span>
                 </div>
               </a>`;
@@ -1692,14 +1222,11 @@ function renderServices() {
 
   main.insertAdjacentHTML('beforeend', html);
 
-  // Re-apply current search filter
-  const searchInput = document.getElementById('search');
-  if (searchInput.value) searchInput.dispatchEvent(new Event('input'));
+  applyCatalogFilters();
 
   // Check statuses for newly rendered cards
   document.querySelectorAll('.status-badge[data-health]').forEach(checkStatus);
 
-  setupCategoryTabs._observe?.();
 }
 
 /* ============================================
@@ -1969,8 +1496,9 @@ function isCompactStatus() {
 }
 
 function updateGlobalStatus() {
-  const statuses = document.querySelectorAll('.status-badge[data-health]');
-  const online = document.querySelectorAll('.status-badge.online').length;
+  // Featured cards are another view of catalog entries, so count only catalog statuses.
+  const statuses = [...document.querySelectorAll('#main-content .status-badge[data-health]')];
+  const online = statuses.filter((status) => status.classList.contains('online')).length;
   const total = statuses.length;
   const dot = document.getElementById('global-dot');
   const txt = document.getElementById('global-status');
@@ -2002,57 +1530,13 @@ function updateGlobalStatus() {
 Search
 ============================================ */
 function setupSearch() {
-  const searchInput = document.getElementById('search');
-  const searchClear = document.getElementById('search-clear');
-  const searchShell = searchInput?.closest('.search-container');
-  const noResults = document.getElementById('no-results');
-  if (!searchInput) return;
-
-  const syncSearchChrome = () => {
-    const hasQuery = searchInput.value.length > 0;
-    searchShell?.classList.toggle('has-query', hasQuery);
-    if (searchClear) searchClear.hidden = !hasQuery;
-  };
-
-  const runFilter = () => {
-    const query = searchInput.value.trim().toLowerCase();
-    const cards = document.querySelectorAll('.service-card');
-    const categorySections = document.querySelectorAll('.category');
-    let totalVisible = 0;
-
-    cards.forEach((card) => {
-      const match =
-        !query ||
-        card.dataset.name.includes(query) ||
-        card.dataset.desc.includes(query) ||
-        card.dataset.tech.toLowerCase().includes(query) ||
-        (card.dataset.subdomain || '').includes(query) ||
-        (card.dataset.category || '').includes(query);
-      card.classList.toggle('hidden', !match);
-      if (match) totalVisible++;
-    });
-
-    categorySections.forEach((section) => {
-      const visibleCards = section.querySelectorAll('.service-card:not(.hidden)').length;
-      section.classList.toggle('hidden', visibleCards === 0);
-    });
-
-    document.querySelectorAll('.category-tab').forEach((tab) => {
-      const section = document.getElementById(`category-${tab.dataset.tab}`);
-      tab.classList.toggle('hidden', !section || section.classList.contains('hidden'));
-    });
-
-    noResults.classList.toggle('show', totalVisible === 0 && query !== '');
-    syncSearchChrome();
-  };
-
-  searchInput.addEventListener('input', runFilter);
-  searchClear?.addEventListener('click', () => {
-    searchInput.value = '';
-    runFilter();
-    searchInput.focus();
+  const input = document.getElementById('search');
+  input.addEventListener('input', applyCatalogFilters);
+  document.getElementById('search-clear').addEventListener('click', () => {
+    input.value = '';
+    applyCatalogFilters();
+    input.focus();
   });
-  syncSearchChrome();
 }
 
 /* ============================================
@@ -2130,6 +1614,7 @@ function setupKeyboard() {
   const searchInput = document.getElementById('search');
 
   document.addEventListener('keydown', (e) => {
+    if (document.querySelector('.catalog-dialog[open]')) return;
     const inInput = ['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName);
 
     // / : focus search
@@ -2193,8 +1678,7 @@ function init() {
   setupRipple();
   setupKeyboard();
   setupSettingsListeners();
-  setupProfileTabs();
-  setupCategoryTabs();
+  setupCatalogFilters();
   setupFeaturedCarousel();
   updateMeta();
   setInterval(updateMeta, 1000);

@@ -26,8 +26,19 @@ Build for production:
 npm run build
 ```
 
-Deploy the built (or source) `js/app.js` and HTML into AI Lab Pro’s `nginx/html/` when publishing the dashboard.
+The standalone deployment serves the contents of `dist/`. The Nginx dashboard has its own HTML shells in the infrastructure repository.
 
 ## License
 
 See `LICENSE.txt`.
+
+## Service catalog
+
+`js/service-catalog.js` is generated from AI Lab Pro's Compose profiles and
+dashboard metadata. Update the infrastructure catalog and run
+`make dashboard-catalog dashboard-catalog-check` in the infrastructure
+checkout to refresh both dashboards. If this checkout is elsewhere, pass its
+path as `DASHBOARD_UI_DIR`. Commit the generated asset here alongside the
+corresponding catalog change in the infrastructure repository.
+
+Use `npm run build` to verify the generated asset is included in production.

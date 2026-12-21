@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="css/style.css?v=1.6.3">
+  <link rel="stylesheet" href="css/style.css?v=1.8.1">
   <meta name="description" content="AI Lab Pro — launch chat, agents, gateways, and ops tools from one control deck">
   <meta name="theme-color" content="#05050f">
   <meta name="mobile-web-app-capable" content="yes">
@@ -127,11 +127,48 @@
     </div>
   </header>
 
-  <!-- ============ COMPOSE PROFILES ============ -->
-  <div class="category-tabs profile-tabs" id="profile-tabs" role="tablist" aria-label="Profiles"></div>
-
   <!-- ============ FEATURED ============ -->
-  <section class="featured-section" id="featured-section" aria-labelledby="featured-heading">
+  <nav class="category-tabs" id="category-tabs" data-i18n-aria="categoriesAria" aria-label="Service categories"></nav>
+<div class="catalog-controls" id="catalog-controls">
+  <div class="catalog-filter-bar">
+    <button class="catalog-filter-button" id="profile-open" data-open-catalog="profile" type="button" aria-haspopup="dialog" aria-controls="profile-dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="var(--bg-solid)"/><circle cx="15" cy="17" r="2" fill="var(--bg-solid)"/>
+      </svg>
+      <span data-i18n="profilesAria">Profiles</span>
+    </button>
+    <button class="catalog-filter-button catalog-mobile-category" data-open-catalog="category" type="button" aria-haspopup="dialog" aria-controls="category-dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/>
+        <rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>
+      </svg>
+      <span data-i18n="categoriesTitle">Categories</span>
+    </button>
+    <button class="catalog-filter-button active" id="profile-clear" type="button" hidden>
+      <bdi></bdi><span aria-hidden="true">×</span><span class="catalog-sr-only" data-i18n="clearProfile">Clear profile filter</span>
+    </button>
+    <span class="catalog-service-count" id="service-count" role="status" aria-atomic="true"></span>
+  </div>
+</div>
+<dialog class="catalog-dialog" id="profile-dialog" aria-labelledby="profile-title">
+  <div class="catalog-dialog-heading">
+    <h2 id="profile-title" data-i18n="profilesAria">Profiles</h2>
+    <button class="catalog-filter-button" data-close-catalog type="button" data-i18n-aria="closeProfiles" aria-label="Close profiles" autofocus>×</button>
+  </div>
+  <label for="profile-search" class="catalog-sr-only" data-i18n="findProfile">Find a profile</label>
+  <input id="profile-search" type="search" dir="auto" autocomplete="off" spellcheck="false" class="setting-input"
+    data-i18n-placeholder="findProfile" placeholder="Find a profile">
+  <div class="catalog-options" id="profile-options"></div>
+  <p id="profile-empty" data-i18n="noProfiles" hidden>No matching profiles</p>
+</dialog>
+<dialog class="catalog-dialog" id="category-dialog" aria-labelledby="category-title">
+  <div class="catalog-dialog-heading">
+    <h2 id="category-title" data-i18n="categoriesTitle">Categories</h2>
+    <button class="catalog-filter-button" type="button" data-close-catalog data-i18n-aria="closeCategories" aria-label="Close categories" autofocus>×</button>
+  </div>
+  <div class="catalog-options" id="category-options"></div>
+</dialog>
+<section class="featured-section" id="featured-section" aria-labelledby="featured-heading">
     <div class="section-title featured-title-row">
       <span class="section-title-icon">⭐</span>
       <span id="featured-heading" data-i18n="featuredTitle">Featured</span>
@@ -146,8 +183,7 @@
     </div>
   </section>
 
-  <!-- ============ CATEGORY TABS ============ -->
-  <nav class="category-tabs" id="category-tabs" aria-label="Categories"></nav>
+
 
   <!-- ============ SERVICES ============ -->
   <main id="main-content">
@@ -328,6 +364,15 @@
 </div>
 
 <!-- Floating controls: lang + theme above a sticky settings FAB -->
+<div class="catalog-floating" id="catalog-floating" role="group" data-i18n-aria="catalogFilters" aria-label="Service filters" hidden>
+  <button class="catalog-filter-button" type="button" data-open-catalog="profile" aria-haspopup="dialog" aria-controls="profile-dialog" data-i18n-aria="profilesAria" aria-label="Profiles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="var(--bg-solid)"/><circle cx="15" cy="17" r="2" fill="var(--bg-solid)"/>
+      </svg></button>
+  <button class="catalog-filter-button" type="button" data-open-catalog="category" aria-haspopup="dialog" aria-controls="category-dialog" data-i18n-aria="categoriesTitle" aria-label="Categories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/>
+        <rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>
+      </svg></button>
+</div>
 <nav class="fab-dock" aria-label="Quick controls">
   <button
     type="button"
@@ -384,7 +429,8 @@
   </button>
 </nav>
 
-<script src="js/app.js?v=1.7.10"></script>
+<script src="js/service-catalog.js"></script>
+<script src="js/app.js?v=1.8.1"></script>
 </body>
 
 </html>

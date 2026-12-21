@@ -1,11 +1,12 @@
 /* AI Lab Pro — service worker (cache shell, network for APIs) */
-const CACHE_VERSION = 'ailab-ui-v1.7.3';
+const CACHE_PREFIX = `ailab-ui-${new URL(self.registration.scope).pathname}-`;
+const CACHE_VERSION = `${CACHE_PREFIX}1.8.1`;
 const SHELL = [
   './',
   './index.html',
-  './main.html',
-  './css/style.css',
-  './js/app.js',
+  './css/style.css?v=1.8.1',
+  './js/app.js?v=1.8.1',
+  './js/service-catalog.js',
   './img/logo.png',
   './icon.svg',
   './favicon.ico',
@@ -31,7 +32,7 @@ self.addEventListener('activate', (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((k) => k !== CACHE_VERSION).map((k) => caches.delete(k))),
+        Promise.all(keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_VERSION).map((k) => caches.delete(k))),
       )
       .then(() => self.clients.claim()),
   );
@@ -58,18 +59,25 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      const network = fetch(request)
-        .then((res) => {
-          if (res && res.ok && res.type === 'basic') {
-            const copy = res.clone();
-            caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy));
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || network;
-    }),
-  );
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_VERSION);
+    const cached = await cache.match(request);
+    const network = async (cacheMode = request.cache) => {
+      const response = await fetch(request, {cache: cacheMode});
+      if (response.ok && response.type === 'basic') {
+        await cache.put(request, response.clone()).catch(() => undefined);
+      }
+      return response;
+    };
+
+    if (request.mode === 'navigate' || url.pathname.endsWith('/js/service-catalog.js')) {
+      try {
+        return await network('no-cache');
+      } catch {
+        return cached || Response.error();
+      }
+    }
+
+    return cached || network();
+  })());
 });
