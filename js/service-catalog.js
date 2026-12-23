@@ -932,25 +932,6 @@ window.AI_LAB_CATALOG = {
       "sameOriginProbe": true
     },
     {
-      "id": "open-terminal",
-      "service": "open-terminal",
-      "name": "Open Terminal",
-      "icon": "💻",
-      "category": "platform",
-      "kind": "api",
-      "desc": {
-        "en": "Shared computer for Open WebUI",
-        "fa": "کامپیوتر مشترک برای Open WebUI"
-      },
-      "localPort": 9900,
-      "subdomain": "open-terminal",
-      "urlPath": "/docs",
-      "healthPath": "/health",
-      "profile": null,
-      "owner": "chat",
-      "sameOriginProbe": true
-    },
-    {
       "id": "terminals",
       "service": "terminals",
       "name": "Terminals",
@@ -958,8 +939,8 @@ window.AI_LAB_CATALOG = {
       "category": "platform",
       "kind": "web",
       "desc": {
-        "en": "On-demand computers for Open WebUI chats",
-        "fa": "کامپیوتر درخواستی برای چت‌های Open WebUI"
+        "en": "Admin panel for Open WebUI's on-demand computers",
+        "fa": "پنل مدیریت کامپیوترهای درخواستی Open WebUI"
       },
       "localPort": 8030,
       "subdomain": "terminals",
