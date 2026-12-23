@@ -42,3 +42,12 @@ path as `DASHBOARD_UI_DIR`. Commit the generated asset here alongside the
 corresponding catalog change in the infrastructure repository.
 
 Use `npm run build` to verify the generated asset is included in production.
+
+## Docker
+
+Build a versioned image with `docker build -t ai-lab-pro-ui:0.0.1 .` or
+tag it under your registry namespace. Node and Webpack run during the build.
+Nginx serves the compiled dashboard on container port 80. AI Lab Pro manages
+the container and publishes it on a loopback port by default.
+For builds that use an npm mirror, pass its URL with
+`--build-arg NPM_CONFIG_REGISTRY=<url>`. Dependencies still use the lockfile.
