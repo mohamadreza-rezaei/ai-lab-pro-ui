@@ -1,11 +1,11 @@
 /* AI Lab Pro — service worker (cache shell, network for APIs) */
 const CACHE_PREFIX = `ailab-ui-${new URL(self.registration.scope).pathname}-`;
-const CACHE_VERSION = `${CACHE_PREFIX}1.8.1`;
+const CACHE_VERSION = `${CACHE_PREFIX}1.8.2`;
 const SHELL = [
   './',
   './index.html',
-  './css/style.css?v=1.8.1',
-  './js/app.js?v=1.8.1',
+  './css/style.css?v=1.8.2',
+  './js/app.js?v=1.8.2',
   './js/service-catalog.js',
   './img/logo.png',
   './icon.svg',

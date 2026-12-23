@@ -408,12 +408,12 @@ body.lang-fa {
 
 [dir="ltr"] .search-input {
   padding-left: 2.75rem;
-  padding-right: 2.6rem;
+  padding-right: 4.75rem;
 }
 
 [dir="rtl"] .search-input {
   padding-right: 2.75rem;
-  padding-left: 2.6rem;
+  padding-left: 4.75rem;
 }
 
 .search-input::-webkit-search-decoration,

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="css/style.css?v=1.8.1">
+  <link rel="stylesheet" href="css/style.css?v=1.8.2">
   <meta name="description" content="AI Lab Pro — launch chat, agents, gateways, and ops tools from one control deck">
   <meta name="theme-color" content="#05050f">
   <meta name="mobile-web-app-capable" content="yes">
@@ -104,13 +104,14 @@
         data-i18n-placeholder="searchPlaceholder"
         data-i18n-aria="searchAria"
         id="search"
+        aria-keyshortcuts="Control+K Meta+K"
         placeholder="Jump to a service…"
         spellcheck="false"
         type="search"
         enterkeyhint="search"
         aria-label="Search services"
       />
-      <kbd class="search-hotkey" aria-hidden="true">/</kbd>
+      <kbd class="search-hotkey" dir="ltr" aria-hidden="true">Ctrl+K</kbd>
       <button
         type="button"
         class="search-clear"
@@ -224,7 +225,7 @@
       </div>
 
       <ul class="footer-shortcuts" aria-label="Keyboard shortcuts">
-        <li><kbd>/</kbd> <span data-i18n="helpSearch">Focus search</span></li>
+        <li><kbd dir="ltr">Ctrl+K / ⌘K</kbd> <span data-i18n="helpSearch">Focus search</span></li>
         <li><kbd>Esc</kbd> <span data-i18n="helpClear">Clear search</span></li>
         <li><kbd>?</kbd> <span data-i18n="helpHelp">Show this help</span></li>
         <li class="hide-mobile"><kbd>R</kbd> <span data-i18n="helpRefresh">Refresh status</span></li>
@@ -245,7 +246,7 @@
   <div class="help-content" onclick="event.stopPropagation()">
     <h3 data-i18n="helpTitle">Keyboard Shortcuts</h3>
     <ul>
-      <li><span data-i18n="helpSearch">Focus search</span> <kbd>/</kbd></li>
+      <li><span data-i18n="helpSearch">Focus search</span> <kbd dir="ltr">Ctrl+K / ⌘K</kbd></li>
       <li><span data-i18n="helpClear">Clear search</span> <kbd>Esc</kbd></li>
       <li><span data-i18n="helpHelp">Show this help</span> <kbd>?</kbd></li>
       <li><span data-i18n="helpRefresh">Refresh status</span> <kbd>R</kbd></li>
@@ -430,7 +431,7 @@
 </nav>
 
 <script src="js/service-catalog.js"></script>
-<script src="js/app.js?v=1.8.1"></script>
+<script src="js/app.js?v=1.8.2"></script>
 </body>
 
 </html>

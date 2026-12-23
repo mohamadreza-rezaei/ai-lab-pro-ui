@@ -1612,13 +1612,15 @@ Keyboard Shortcuts
 ============================================ */
 function setupKeyboard() {
   const searchInput = document.getElementById('search');
+  const isApple = /Mac|iPhone|iPad|iPod/.test(navigator.platform);
+  document.querySelector('.search-hotkey').textContent = isApple ? '⌘K' : 'Ctrl+K';
 
   document.addEventListener('keydown', (e) => {
     if (document.querySelector('.catalog-dialog[open]')) return;
     const inInput = ['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName);
 
-    // / : focus search
-    if (e.key === '/' && !inInput) {
+    // Ctrl+K or Command+K: focus search
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       searchInput.focus();
       searchInput.select();

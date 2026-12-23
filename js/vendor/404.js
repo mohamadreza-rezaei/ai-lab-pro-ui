@@ -16,7 +16,7 @@ const i18n = {
     statPaths: "Available Routes",
     statUptime: "Uptime",
     statStatus: "All Services",
-    footerHelp: "Press <kbd>/</kbd> to search • <kbd>Esc</kbd> back • <kbd>?</kbd> help",
+    footerHelp: "Press <kbd dir='ltr'>Ctrl+K / ⌘K</kbd> to search • <kbd>Esc</kbd> back • <kbd>?</kbd> help",
     easterEgg: "💡 Pro tip: Try pressing <kbd>G</kbd> then <kbd>H</kbd> for a secret animation!",
     helpTitle: "Keyboard Shortcuts",
     helpSearch: "Focus search",
@@ -49,7 +49,7 @@ const i18n = {
     statPaths: "مسیرهای موجود",
     statUptime: "آپتایم",
     statStatus: "وضعیت سرویس‌ها",
-    footerHelp: "<kbd>/</kbd> جستجو • <kbd>Esc</kbd> بازگشت • <kbd>?</kbd> راهنما",
+    footerHelp: "<kbd dir='ltr'>Ctrl+K / ⌘K</kbd> جستجو • <kbd>Esc</kbd> بازگشت • <kbd>?</kbd> راهنما",
     easterEgg: "💡 نکته: کلیدهای <kbd>G</kbd> و سپس <kbd>H</kbd> را فشار دهید!",
     helpTitle: "میانبرهای کیبورد",
     helpSearch: "فوکوس روی جستجو",
@@ -327,12 +327,14 @@ Keyboard Shortcuts
 ============================================ */
 function setupKeyboard() {
   const searchInput = document.getElementById('search');
+  const isApple = /Mac|iPhone|iPad|iPod/.test(navigator.platform);
+  document.querySelector('.search-hotkey').textContent = isApple ? '⌘K' : 'Ctrl+K';
 
   document.addEventListener('keydown', (e) => {
     const inInput = ['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName);
 
-    // / : focus search
-    if (e.key === '/' && !inInput) {
+    // Ctrl+K or Command+K: focus search
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       searchInput.focus();
       searchInput.select();

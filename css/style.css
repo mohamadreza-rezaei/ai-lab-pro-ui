@@ -544,7 +544,7 @@ body.lang-fa #date {
 .hero .search-container,
 .search-container {
   --search-pad-inline: 3.15rem;
-  --search-pad-trailing: 3.35rem;
+  --search-pad-trailing: 5.25rem;
   width: min(38rem, 100%);
   margin: 0 auto;
   position: relative;
